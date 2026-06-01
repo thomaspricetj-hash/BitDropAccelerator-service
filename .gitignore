@@ -1,0 +1,26 @@
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+x64/
+Debug/
+Release/
+bin/
+obj/
+ipch/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Windows junk
+Thumbs.db
+desktop.ini
