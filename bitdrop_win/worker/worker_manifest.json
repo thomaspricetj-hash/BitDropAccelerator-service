@@ -1,0 +1,12 @@
+{
+    "worker_version": "1.0.0",
+    "pts_version": "1.0",
+    "compression_passes": 3,
+    "supports_reverse_mapping": true,
+    "min_service_version": "1.0.0",
+
+    "worker_hash": "SHA256:PLACEHOLDER_REPLACE_WITH_REAL_HASH",
+    "timestamp": "2026-06-01T08:38:00Z",
+
+    "description": "BitDropAccelerator Python cold-file compression worker implementing 4-byte reversible collapse rules, multi-pass compression, and PTS mapping."
+}

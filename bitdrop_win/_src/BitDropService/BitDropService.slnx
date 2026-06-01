@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="BitDropService.cpp" />
+  </Folder>
+  <Project Path="BitDropService/BitDropService.vcxproj" />
+</Solution>

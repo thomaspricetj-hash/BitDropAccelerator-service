@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "python_worker": "C:\\Users\\thomas price\\Desktop\\windows\\bitdrop_win\\compress_worker.py",
+
+  "optimize_roots": [
+    "C:\\BitDropAccelerated"
+  ],
+
+  "cold_file_rules": {
+    "min_size_bytes": 10485760,
+    "min_age_seconds": 86400
+  },
+
+  "scan_settings": {
+    "scan_interval_ms": 300000,
+    "max_depth": 32,
+    "follow_symlinks": false
+  },
+
+  "logging": {
+    "enabled": true,
+    "level": "info",
+    "rotate": true,
+    "max_log_size_mb": 10,
+    "max_log_files": 5
+  }
+}

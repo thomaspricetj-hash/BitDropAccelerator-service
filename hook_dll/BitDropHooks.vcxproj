@@ -1,0 +1,87 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-E5F6-47A8-9B10-112233445566}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <PlatformToolset>v143</PlatformToolset>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <Optimization>MaxSpeed</Optimization>
+    <IntrinsicFunctions>true</IntrinsicFunctions>
+    <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NOMINMAX;_CRT_SECURE_NO_WARNINGS;MH_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)minhook;$(ProjectDir)detours;$(ProjectDir);$(ProjectDir)hooks;</AdditionalIncludeDirectories>
+    </ClCompile>
+
+    <Link>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>advapi32.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(ProjectDir)x64\Release\bitdrop_all_hooks.dll</OutputFile>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <!-- Master entry -->
+    <ClCompile Include="bitdrop_all_hooks.cpp" />
+    <ClCompile Include="DllMain.cpp" />
+
+    <!-- GPU + Game Hooks (MinHook) -->
+    <ClCompile Include="..\hook_d3d12_device.cpp" />
+    <ClCompile Include="..\hook_d3d12_heap.cpp" />
+    <ClCompile Include="hooks\hook_cuda_alloc.cpp" />
+    <ClCompile Include="hooks\hook_cuda_launch.cpp" />
+    <ClCompile Include="hooks\hook_vulkan_memory.cpp" />
+    <ClCompile Include="hooks\hook_virtualalloc.cpp" />
+
+    <!-- System Hooks (Detours) -->
+    <ClCompile Include="hooks\hook_ntallocate.cpp" />
+    <ClCompile Include="hooks\hook_ntfree.cpp" />
+    <ClCompile Include="hooks\hook_ntquerysystem.cpp" />
+    <ClCompile Include="hooks\hook_readfile.cpp" />
+    <ClCompile Include="hooks\hook_regquery.cpp" />
+    <ClCompile Include="hooks\hook_send_recv.cpp" />
+    <ClCompile Include="hooks\hook_winhttp.cpp" />
+    <ClCompile Include="hooks\hook_wininet.cpp" />
+    <ClCompile Include="hooks\hook_wininet_read.cpp" />
+    <ClCompile Include="hooks\hook_wsarecv.cpp" />
+    <ClCompile Include="hooks\hook_wsasend.cpp" />
+    <ClCompile Include="hooks\hook_createfile.cpp" />
+
+    <!-- MinHook source -->
+    <ClCompile Include="minhook\buffer.c" />
+    <ClCompile Include="minhook\hook.c" />
+    <ClCompile Include="minhook\trampoline.c" />
+
+    <!-- Detours source -->
+    <ClCompile Include="detours\detours.cpp" />
+    <ClCompile Include="detours\disasm.cpp" />
+    <ClCompile Include="detours\image.cpp" />
+    <ClCompile Include="detours\modules.cpp" />
+  </ItemGroup>
+
+</Project>

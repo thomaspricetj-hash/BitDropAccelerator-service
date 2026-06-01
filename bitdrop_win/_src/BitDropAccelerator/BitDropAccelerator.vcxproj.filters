@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- ===================================================== -->
+  <!--  FILTER DEFINITIONS                                   -->
+  <!-- ===================================================== -->
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A1C1F100-0000-4000-9000-000000000001}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{A1C1F100-0000-4000-9000-000000000002}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx</Extensions>
+    </Filter>
+    <Filter Include="Worker">
+      <UniqueIdentifier>{A1C1F100-0000-4000-9000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Installer">
+      <UniqueIdentifier>{A1C1F100-0000-4000-9000-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Config">
+      <UniqueIdentifier>{A1C1F100-0000-4000-9000-000000000005}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <!-- ===================================================== -->
+  <!--  SOURCE FILES                                         -->
+  <!-- ===================================================== -->
+  <ItemGroup>
+    <ClCompile Include="BitDropAccelerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <!-- ===================================================== -->
+  <!--  HEADER FILES                                         -->
+  <!-- ===================================================== -->
+  <ItemGroup>
+    <ClInclude Include="BitDropAccelerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <!-- ===================================================== -->
+  <!--  WORKER FILES                                         -->
+  <!-- ===================================================== -->
+  <!-- ===================================================== -->
+  <!--  INSTALLER FILES                                      -->
+  <!-- ===================================================== -->
+  <!-- ===================================================== -->
+  <!--  CONFIG FILES                                         -->
+  <!-- ===================================================== -->
+</Project>
